@@ -10,7 +10,7 @@ function closeDocument(){
   renderTask?.cancel();renderTask=null;
   loading?.destroy().catch(()=>{});loading=null;doc=null;report=null;viewport=null;selectedItem=null;
   passwordUpdate=null;if($('password-dialog').open)$('password-dialog').close();$('password').value='';
-  $('workspace').hidden=true;document.body.classList.remove('loaded');$('details').replaceChildren();$('matches').replaceChildren();$('summary').replaceChildren();$('scope').textContent='';$('render-status').textContent='';$('page').replaceChildren();$('region').hidden=true;$('search').value='';$('include-text').checked=false;origin=null;
+  $('workspace').hidden=true;document.body.classList.remove('loaded');$('details').replaceChildren();$('matches').replaceChildren();$('summary').replaceChildren();$('scope').textContent='';$('render-status').textContent='';$('page').replaceChildren();$('region').hidden=true;$('region').replaceChildren();$('filename').textContent='';$('progress').textContent='';$('search').value='';$('include-text').checked=false;origin=null;
   const canvas=$('canvas');canvas.width=canvas.height=0;$('overlay').width=$('overlay').height=0;ready(false);
 }
 async function openBytes(bytes,name,sample=false){
