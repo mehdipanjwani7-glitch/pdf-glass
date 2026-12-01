@@ -1,0 +1,36 @@
+{
+  "name": "pdf-glass",
+  "version": "0.1.0",
+  "description": "A local PDF privacy inspector: retained text, metadata, comments, form values and attachment inventory. Browser + CLI. No uploads.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "check": "node --check web/app.mjs && node --check src/inspect.mjs && npm test && npm run build"
+  },
+  "keywords": [
+    "pdf",
+    "privacy",
+    "metadata",
+    "redaction",
+    "pdfjs",
+    "offline"
+  ],
+  "author": "Muhammad Mehdi",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "pdf-glass": "bin/pdf-glass.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mehdipanjwani7-glitch/pdf-glass.git"
+  },
+  "homepage": "https://mehdipanjwani7-glitch.github.io/pdf-glass/"
+}

@@ -1,0 +1,12 @@
+import {mkdir,cp,writeFile,readFile} from 'node:fs/promises';
+const root=new URL('../',import.meta.url);const path=p=>new URL(p,root);
+await mkdir(path('docs/lib'),{recursive:true});await mkdir(path('docs/vendor'),{recursive:true});await mkdir(path('docs/examples'),{recursive:true});
+await cp(path('web'),path('docs'),{recursive:true});await cp(path('src/inspect.mjs'),path('docs/lib/inspect.mjs'));
+for(const name of ['pdf.mjs','pdf.worker.mjs'])await cp(path('node_modules/pdfjs-dist/build/'+name),path('docs/vendor/'+name));
+for(const name of ['cmaps','standard_fonts','wasm','iccs'])await cp(path('node_modules/pdfjs-dist/'+name),path('docs/vendor/'+name),{recursive:true});
+await cp(path('node_modules/pdfjs-dist/LICENSE'),path('docs/vendor/LICENSE.pdfjs'));
+for(const name of ['covered-text.pdf','removed-text.pdf'])await cp(path('fixtures/'+name),path('docs/examples/'+name));
+await writeFile(path('docs/.nojekyll'),'');
+const pkg=JSON.parse(await readFile(path('node_modules/pdfjs-dist/package.json'),'utf8'));
+await writeFile(path('docs/vendor/VERSION.txt'),`Mozilla PDF.js ${pkg.version}\nhttps://github.com/mozilla/pdf.js\nApache-2.0; see LICENSE.pdfjs and asset licenses.\n`);
+console.log('Built static app with locally served PDF.js, worker, fonts, CMaps and decoders.');
