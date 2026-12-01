@@ -8,6 +8,8 @@
 
 A black rectangle can cover a sentence while leaving the text inside the file. PDF Glass puts the rendered page beside the text and document values that PDF.js can extract. Click a sentence to locate it on the page, or drag a region to inspect overlapping text. It works in your browser without uploading the document.
 
+![Real inspection: a sentence retained beneath the visible black rectangle](media/inspection.jpg)
+
 ## Try the black-box example
 
 1. [Open the app](https://mehdipanjwani7-glitch.github.io/pdf-glass/) and click **Try the black-box example**.
@@ -63,7 +65,7 @@ cd docs
 python3 -m http.server 4180 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:4180` in a modern browser. After you have downloaded the files, the local app needs no internet connection. Opening `index.html` directly with a `file://` URL is not supported because browser modules/workers require an HTTP origin. Use a current Chromium or Firefox browser; other browser engines have not yet been verified.
+Open `http://127.0.0.1:4180` in a modern browser. After you have downloaded the files, the local app needs no internet connection. Opening `index.html` directly with a `file://` URL is not supported because browser modules/workers require an HTTP origin. Browser checks were performed in current Chromium. Firefox and Safari have not yet been verified.
 
 A portable static-site ZIP is available in [Releases](https://github.com/mehdipanjwani7-glitch/pdf-glass/releases). Extract it and use the Python command above from the extracted directory. There is no service worker or persistent document cache.
 

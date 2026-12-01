@@ -7,6 +7,9 @@ for(const name of ['cmaps','standard_fonts','wasm','iccs'])await cp(path('node_m
 await cp(path('node_modules/pdfjs-dist/LICENSE'),path('docs/vendor/LICENSE.pdfjs'));
 for(const name of ['covered-text.pdf','removed-text.pdf'])await cp(path('fixtures/'+name),path('docs/examples/'+name));
 await writeFile(path('docs/.nojekyll'),'');
+await cp(path('media/hero.svg'),path('docs/hero.svg'));
+await writeFile(path('docs/robots.txt'),'User-agent: *\nAllow: /\nSitemap: https://mehdipanjwani7-glitch.github.io/pdf-glass/sitemap.xml\n');
+await writeFile(path('docs/sitemap.xml'),'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mehdipanjwani7-glitch.github.io/pdf-glass/</loc></url></urlset>\n');
 const pkg=JSON.parse(await readFile(path('node_modules/pdfjs-dist/package.json'),'utf8'));
 await writeFile(path('docs/vendor/VERSION.txt'),`Mozilla PDF.js ${pkg.version}\nhttps://github.com/mozilla/pdf.js\nApache-2.0; see LICENSE.pdfjs and asset licenses.\n`);
 console.log('Built static app with locally served PDF.js, worker, fonts, CMaps and decoders.');
